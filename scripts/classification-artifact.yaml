@@ -7,8 +7,12 @@
 
       Criticality K is the damage if it goes wrong, not the effort. Ask in this order
       and stop at the first rule that fires:
-      1. Does it process or produce money, personal data, credentials or access rights? -> K3
-      2. Is it irreversible once it runs (data migration, deletion, external effects)? -> K3
+      1. Does it process or produce money, personal data or credentials, or change the
+         authentication or authorization logic itself (merely calling existing access
+         checks does not count)? -> K3
+      2. Can a defect destroy or corrupt data or money irreversibly (migration, deletion,
+         payments, binding commitments to third parties)? Harmless side effects such as a
+         duplicate internal notification do not count. -> K3
       3. Can a defect be undone within minutes, without data loss and unnoticed by users? -> K1
       4. Does it affect customer trust or business processes but stays repairable? -> K2
       5. Still in doubt? -> one level above the lowest plausible level.

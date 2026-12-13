@@ -2,12 +2,14 @@
 version: 1
 criticality:
   - id: q1
-    en: "Does the work package process or produce money, personal data, credentials or access rights?"
-    de: "Verarbeitet oder erzeugt das Arbeitspaket Geld, personenbezogene Daten, Zugangsdaten oder Berechtigungen?"
+    en: "Does the work package process or produce money, personal data or credentials, or change the authentication or authorization logic itself?"
+    de: "Verarbeitet oder erzeugt das Arbeitspaket Geld, personenbezogene Daten oder Zugangsdaten, oder ändert es die Logik von Anmeldung oder Berechtigung selbst?"
+    note: "Merely calling existing access checks does not count; changing them does."
     if_yes: "K3"
   - id: q2
-    en: "Is the change irreversible once it runs (data migration, deletion, external side effects)?"
-    de: "Ist die Änderung nach dem Lauf nicht mehr umkehrbar (Datenmigration, Löschung, Wirkung nach außen)?"
+    en: "Can a defect destroy or corrupt data or money in a way that cannot be undone (data migration, deletion, payments, binding commitments to third parties)?"
+    de: "Kann ein Fehler Daten oder Geld unwiderruflich zerstören oder verfälschen (Datenmigration, Löschung, Zahlungen, verbindliche Zusagen an Dritte)?"
+    note: "A harmless side effect such as a duplicate internal notification does not count."
     if_yes: "K3"
   - id: q3
     en: "Can a defect be undone within minutes, without data loss and without any user noticing?"
