@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Questions about K and S
+    url: https://github.com/MiLoe255/ks-kompass/blob/main/docs/guide.md
+    about: Read the guide first; most questions are answered there.

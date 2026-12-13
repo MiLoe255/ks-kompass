@@ -69,7 +69,7 @@ The KS Kompass is the open core of PROSTRUCTIVE® Adaptive AI-SDLC 2.0, where th
 
 ## Maintenance
 
-Maintained in about two hours a week. No support commitment, no compatibility promise for every Spec Kit or OpenSpec release. Issues with a reproducible case are welcome. No telemetry: nothing leaves your repository. Spec Kit and OpenSpec have their own settings; OpenSpec collects anonymous usage stats unless you set `OPENSPEC_TELEMETRY=0`.
+Maintained in about two hours a week. See [CONTRIBUTING.md](CONTRIBUTING.md). No support commitment, no compatibility promise for every Spec Kit or OpenSpec release. Issues with a reproducible case are welcome. No telemetry: nothing leaves your repository. Spec Kit and OpenSpec have their own settings; OpenSpec collects anonymous usage stats unless you set `OPENSPEC_TELEMETRY=0`.
 
 ## Für Entwicklungsleitungen und Geschäftsführungen
 

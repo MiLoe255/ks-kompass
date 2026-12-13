@@ -1,0 +1,21 @@
+name: Misclassification
+description: The questions proposed a K level that the team corrected.
+labels: [calibration]
+body:
+  - type: textarea
+    id: feature
+    attributes:
+      label: Feature in one or two sentences
+      description: No confidential details needed. What it touches (data, money, access, third parties) and how reversible it is.
+    validations: {required: true}
+  - type: input
+    id: levels
+    attributes:
+      label: Proposed and confirmed level
+      placeholder: "proposed K3, confirmed K2"
+    validations: {required: true}
+  - type: textarea
+    id: why
+    attributes:
+      label: Which question fired, and why it should not have
+    validations: {required: true}
