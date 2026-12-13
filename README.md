@@ -48,6 +48,8 @@ openspec preset add ks-gated https://github.com/MiLoe255/ks-kompass
 
 New changes then use the `ks-gated` schema: `spec-driven` plus a `classification` artifact that `tasks` and `apply` require. Apply stays blocked until `classification.md` exists; a lifecycle action asks for a named confirmation before implementing, and another offers the leadership report afterwards.
 
+Note: OpenSpec marks an artifact done as soon as its file exists. If `tasks.md` was written before `classification.md`, regenerate the tasks after classifying so the required controls become tracked tasks. A `Confirmed-by: pending` record does not block the CLI; the lifecycle action asks the agent to wait for a named person.
+
 OpenSpec 1.x: copy `schemas/ks-gated/` into `openspec/schemas/` and set `schema: ks-gated` in `openspec/config.yaml`.
 
 ## Maintenance
