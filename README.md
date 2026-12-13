@@ -34,10 +34,10 @@ All three are generated from `core/guide.*.md` and the matrix by `scripts/build_
 
 ## Spec Kit
 
-Requires Spec Kit 1.0 or later.
+Requires Spec Kit 1.0 or later. Each release attaches the package twice: `ks-kompass-<version>.zip` and `ks-kompass.zip` for the stable link below.
 
 ```bash
-specify extension add ks-kompass --from https://github.com/MiLoe255/ks-kompass/releases/download/v0.1.0/ks-kompass-0.1.0.zip
+specify extension add ks-kompass --from https://github.com/MiLoe255/ks-kompass/releases/latest/download/ks-kompass.zip
 ```
 
 | Hook | Command | Mandatory | What it does |

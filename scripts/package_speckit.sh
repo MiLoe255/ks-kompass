@@ -15,4 +15,6 @@ out="dist/ks-kompass-${version}.zip"
 rm -f "$out"
 (cd "$stage" && zip -qr - .) > "$out"
 if command -v sha256sum >/dev/null; then sha256sum "$out"; else shasum -a 256 "$out"; fi | tee "$out.sha256"
+# Stable asset name for https://github.com/MiLoe255/ks-kompass/releases/latest/download/ks-kompass.zip
+cp "$out" dist/ks-kompass.zip
 rm -rf "$stage"
