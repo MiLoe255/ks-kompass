@@ -63,13 +63,17 @@ Note: OpenSpec marks an artifact done as soon as its file exists. If `tasks.md` 
 
 OpenSpec 1.x: copy `schemas/ks-gated/` into `openspec/schemas/` and set `schema: ks-gated` in `openspec/config.yaml`.
 
+## Origin
+
+The KS Kompass is the open core of PROSTRUCTIVE® Adaptive AI-SDLC 2.0, where the autonomy of AI assistants is weighed against the criticality of the result so that decisions follow impact. The criticality axis is derived from functional safety (severity-based levels as in IEC 61508 and ISO 26262). The delegation axis follows leadership by maturity (directing, coaching, supporting, delegating, after Hersey and Blanchard). Coupling the two, so that criticality caps delegation, is the compass's own contribution.
+
 ## Maintenance
 
 Maintained in about two hours a week. No support commitment, no compatibility promise for every Spec Kit or OpenSpec release. Issues with a reproducible case are welcome. No telemetry: nothing leaves your repository. Spec Kit and OpenSpec have their own settings; OpenSpec collects anonymous usage stats unless you set `OPENSPEC_TELEMETRY=0`.
 
 ## Für Entwicklungsleitungen und Geschäftsführungen
 
-Erklärung der Stufen auf Deutsch: [`docs/leitfaden.md`](docs/leitfaden.md).
+Herkunft: abgeleitet aus der Funktionalen Sicherheit, kombiniert mit Führung nach Reifegrad, als offener Kern von PROSTRUCTIVE® Adaptive AI-SDLC 2.0. Erklärung der Stufen auf Deutsch: [`docs/leitfaden.md`](docs/leitfaden.md).
 
 Der KS Kompass stuft jedes Feature nach Kritikalität und KI-Delegation ein und legt fest, welche Prüfungen der Plan enthalten muss. Am Ende steht ein einseitiger Bericht für die Leitung. Was er nicht sehen kann: wie Reviews und Freigaben im Team tatsächlich laufen und ob die Leitplanken in CI durchgesetzt sind. Dafür gibt es die Standortbestimmung „KI-gestützte Entwicklung“: [prostructive.de](https://prostructive.de)
 
