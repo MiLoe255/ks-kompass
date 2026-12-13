@@ -4,12 +4,12 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 version=$(sed -n 's/^  version: "\(.*\)"/\1/p' spec-kit/extension.yml | head -1)
-stage=$(mktemp -d)
+stage=$(mktemp -d 2>/dev/null || mktemp -d -t ks-kompass)
 cp -r spec-kit/. "$stage/"
 cp core/matrix.yaml core/questions.yaml LICENSE NOTICE "$stage/"
 mkdir -p dist
 out="dist/ks-kompass-${version}.zip"
 rm -f "$out"
 (cd "$stage" && zip -qr - .) > "$out"
-sha256sum "$out" | tee "$out.sha256"
+if command -v sha256sum >/dev/null; then sha256sum "$out"; else shasum -a 256 "$out"; fi | tee "$out.sha256"
 rm -rf "$stage"
