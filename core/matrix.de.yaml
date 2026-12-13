@@ -1,0 +1,79 @@
+# Deutsche Beschriftungen zu matrix.yaml. Gleiche Schlüssel; build_docs.py prüft das.
+# Inhaltlich gilt matrix.yaml. Diese Datei übersetzt nur.
+version: 1
+
+criticality:
+  K1:
+    label: "gering"
+    definition: "Ein Fehler hat keine Folgen oder ist sofort behoben."
+    examples: ["interne Werkzeuge", "Prototypen", "Experimente", "UI-Kosmetik", "Dokumentation"]
+    reversibility: "sofort umkehrbar"
+  K2:
+    label: "standard"
+    definition: "Ein Fehler stört Nutzer oder Geschäft, lässt sich aber beheben."
+    examples: ["Kundenfunktionen", "übliche Geschäftslogik", "Berichte"]
+    reversibility: "mit Aufwand umkehrbar"
+  K3:
+    label: "kritisch"
+    definition: "Ein Fehler kostet Geld, Daten, Sicherheit oder Compliance."
+    examples: ["Zahlungen", "Authentifizierung und Autorisierung", "Datenmigration", "unumkehrbare Aktionen", "personenbezogene Daten", "regulierte Bereiche"]
+    reversibility: "schwer oder gar nicht umkehrbar"
+
+delegation:
+  S1:
+    label: "anweisen"
+    ai_role: "Setzt genau um, was spezifiziert ist, Zeile für Zeile."
+    human_role: "Spezifiziert vollständig, prüft jede Zeile."
+    when: "Unbekanntes Terrain, keine Erfahrung."
+  S2:
+    label: "coachen"
+    ai_role: "Entwirft und arbeitet eng an Rückmeldungen nach."
+    human_role: "Enge Schleife, prüft jede Komponente."
+    when: "Neues Terrain, wachsende Erfahrung."
+  S3:
+    label: "unterstützen"
+    ai_role: "Setzt innerhalb der Spezifikation selbständig um."
+    human_role: "Prüft an Modulgrenzen und am Gate."
+    when: "Bewährtes Terrain bei dieser Art Arbeit."
+  S4:
+    label: "delegieren"
+    ai_role: "Arbeitet selbständig in Leitplanken, setzt um, testet und prüft sich selbst."
+    human_role: "Prüft nur Ergebnis und Gates."
+    when: "Bewährtes Terrain, klare maschinenlesbare Leitplanken."
+
+matrix:
+  max_delegation:
+    label: "Höchste Delegation"
+    K1: "S4"
+    K2: "S3"
+    K3: "S2 (S3 nur mit vollständigen Leitplanken und nachgewiesener Verlässlichkeit bei dieser Art Arbeit)"
+  contracts:
+    label: "Contracts (Schnittstelle, Daten, Fehlerverhalten)"
+    K1: "optional"
+    K2: "an jeder berührten Modulgrenze"
+    K3: "immer, für Schnittstelle, Daten und Fehlerverhalten"
+  tests:
+    label: "Tests"
+    K1: "Smoke-Test"
+    K2: "Unit-Tests der Kernlogik"
+    K3: "Unit-, Integrations- und Contract-Tests"
+  review:
+    label: "Review"
+    K1: "Selbstprüfung der KI plus Stichprobe durch einen Menschen"
+    K2: "eine zweite Person prüft; wer ändert, merged nicht selbst"
+    K3: "eine zweite Person prüft plus unabhängiges KI-Review mit frischem Kontext, ohne die Begründung des ersten Laufs"
+  traceability:
+    label: "Nachverfolgbarkeit"
+    K1: "Absicht bis Code"
+    K2: "Anforderung bis Spezifikation bis Pull Request"
+    K3: "vollständige Kette in beide Richtungen, einschließlich Test zu Anforderung"
+  gate:
+    label: "Gate-Tiefe"
+    K1: "Selbstcheck mit einem Klick"
+    K2: "Standard-Checkliste"
+    K3: "vollständige Checkliste plus Freigabe durch eine namentlich verantwortliche Person"
+  security:
+    label: "Sicherheit"
+    K1: "Secret-Scan"
+    K2: "Secret-Scan, Prüfung von Zugriffsregeln und Authentifizierung"
+    K3: "Secret-Scan, Prüfung von Zugriffsregeln und Authentifizierung, dynamische Tests, OWASP-Prüfung, Prüfung der Verschlüsselung"

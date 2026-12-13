@@ -22,6 +22,16 @@ Available for **GitHub Spec Kit** (extension) and **OpenSpec** (preset with the 
 
 Without machine-readable guardrails (agent rules file, automated tests, CI checks, secret scanning) the maximum delegation is **S2** for every K. When in doubt, go one level up. Full definitions: [`core/matrix.yaml`](core/matrix.yaml), questions: [`core/questions.yaml`](core/questions.yaml), example: [`docs/examples/walkthrough.md`](docs/examples/walkthrough.md).
 
+## Explanations
+
+What K and S mean, what each level requires and answers to frequent questions:
+
+- [`docs/guide.md`](docs/guide.md) (English), [`docs/leitfaden.md`](docs/leitfaden.md) (Deutsch)
+- `docs/index.html`: the same as one local page with a level picker. Open it in a browser; it works offline and makes no external requests. The Spec Kit package installs it under `.specify/extensions/ks-kompass/docs/`.
+- In the agent: `speckit.ks-kompass.explain` (empty, `K3`, `S2`, `K3 S2`, `matrix` or `why`).
+
+All three are generated from `core/guide.*.md` and the matrix by `scripts/build_docs.py`.
+
 ## Spec Kit
 
 Requires Spec Kit 1.0 or later.
@@ -35,6 +45,7 @@ specify extension add ks-kompass --from https://github.com/MiLoe255/ks-kompass/r
 | `before_plan` | `speckit.ks-kompass.classify` | yes | proposes K and S, asks you to confirm, writes `specs/<feature>/ks-kompass.md` |
 | `before_implement` | `speckit.ks-kompass.gate` | yes | checks plan and tasks against the required controls, proposes missing tasks, sets the working mode for the agent |
 | `after_implement` | `speckit.ks-kompass.report` | offered | writes `ks-kompass-report.md`, one page for leadership |
+| none | `speckit.ks-kompass.explain` | on request | explains K, S and the matrix in the chat; changes no files |
 
 Configuration: `.specify/extensions/ks-kompass/ks-kompass-config.yml` (`language: en|de`, `report.enabled`, `report.contact`, `report.link`).
 
@@ -57,6 +68,8 @@ OpenSpec 1.x: copy `schemas/ks-gated/` into `openspec/schemas/` and set `schema:
 Maintained in about two hours a week. No support commitment, no compatibility promise for every Spec Kit or OpenSpec release. Issues with a reproducible case are welcome. No telemetry: nothing leaves your repository.
 
 ## Für Entwicklungsleitungen und Geschäftsführungen
+
+Erklärung der Stufen auf Deutsch: [`docs/leitfaden.md`](docs/leitfaden.md).
 
 Der KS Kompass stuft jedes Feature nach Kritikalität und KI-Delegation ein und legt fest, welche Prüfungen der Plan enthalten muss. Am Ende steht ein einseitiger Bericht für die Leitung. Was er nicht sehen kann: wie Reviews und Freigaben im Team tatsächlich laufen und ob die Leitplanken in CI durchgesetzt sind. Dafür gibt es die Standortbestimmung „KI-gestützte Entwicklung“: [prostructive.de](https://prostructive.de)
 

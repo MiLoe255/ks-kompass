@@ -47,6 +47,13 @@
       Propose, do not decide: present K and S with a two-line rationale each and ask the
       user to confirm. Never confirm K3 or anything above S2 yourself. If no person
       confirms, write `Confirmed-by: pending`. Apply will stop until a name is entered.
+
+      Fill "What this means" in three lines: what the AI does and what the person does at
+      the confirmed S, and the strictest control at K. Close your message with one line on
+      what the levels mean for this change. If the user asks what K or S means, explain in
+      a few lines from this instruction and the project context; invent no further rules.
+      If the user disagrees, keep the higher level unless the lower one breaks no cap and no
+      K3 effect remains, and record both views under the rationale.
     requires:
       - proposal
 

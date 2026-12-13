@@ -2,7 +2,7 @@ schema_version: "1.0"
 extension:
   id: "ks-kompass"
   name: "KS Kompass"
-  version: "0.1.1"
+  version: "0.2.0"
   description: "Classifies each feature by criticality (K1-K3) and AI delegation (S1-S4) and scales review, tests and sign-off to match."
   author: "Michael Löbbecke, PROSTRUCTIVE"
   repository: "https://github.com/MiLoe255/ks-kompass"
@@ -24,6 +24,9 @@ provides:
     - name: "speckit.ks-kompass.report"
       file: "commands/report.md"
       description: "Write a one-page report for engineering leadership."
+    - name: "speckit.ks-kompass.explain"
+      file: "commands/explain.md"
+      description: "Explain the KS levels: what K and S mean and what a level requires."
   templates:
     - name: "ks-kompass-classification"
       file: "templates/classification.md"

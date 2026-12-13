@@ -9,12 +9,36 @@ context: |
   this type of work). The level decides review depth, tests and sign-off.
   The compass classifies; it does not check, certify or attest.
 
+  What S means for the agent: S1 implement exactly what is specified, the
+  person reviews every line; S2 draft per component and stop for feedback;
+  S3 implement within the spec, the person reviews at module boundaries;
+  S4 implement, test and self-review, the person reviews result and gates.
+  Caps: K1 up to S4, K2 up to S3, K3 up to S2 (S3 only with complete
+  guardrails and a proven record). Without tests, CI and secret scanning the
+  cap is S2 for every K.
+
+  Short answers to frequent questions:
+  - Experienced team, still S2? S measures the AI's record on this type of
+    work, not the team. Add guardrails, collect reliable results, then raise S.
+  - Lower the level? S always. K only if the damage really is smaller; a K3
+    effect that cannot be ruled out stays K3. Write the reason down.
+  - Disagreement? Take the higher level for now, record both views; whoever
+    signs off decides.
+  - Replaces review? No. It sets how deep the review is and who does it.
+  - Blind spots: customer contracts, regulatory duties, runtime settings,
+    branch protection, reviewer skills. Report these as not checkable here.
+  Full guide: docs/guide.md, docs/leitfaden.md and docs/index.html in the
+  ks-kompass repository (local file, no external requests).
+
 rules:
   proposal:
     - Name who and what is affected (users, data, money, access rights) and how reversible the change is. The classification builds on it.
   classification:
     - Propose K and S, ask the user to confirm. Never confirm K3 or anything above S2 yourself.
     - K3 caps delegation at S2. Without machine-readable guardrails the cap is S2 for every K.
+    - Fill "What this means" with what the AI and the person do at the confirmed S and the strictest control at K, in three lines.
+    - If the user asks what K or S means, explain from the context above in a few lines, then continue. Do not invent rules beyond it.
+    - If the user disagrees, keep the higher level unless a lower one breaks no cap and no K3 effect remains; record both views under the rationale.
   design:
     - At K2 define a contract at every module boundary touched; at K3 define interface, data and error behaviour explicitly.
   tasks:

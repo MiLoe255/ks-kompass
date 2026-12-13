@@ -15,6 +15,15 @@
 - **K:** {two lines: which question fired, what damage a defect could cause, how reversible it is}
 - **S:** {two lines: guardrail cap, track record on this type of work, why not higher}
 
+## What this means
+
+- **AI at {S}:** {what the AI does, from the matrix}
+- **Person at {S}:** {what the person does, from the matrix}
+- **Strictest control at {K}:** {one line, usually review or gate depth}
+- **Disagreement:** {none, or both views and who decided}
+
+Explanation of all levels: the KS Kompass guide (`docs/index.html` in the ks-kompass repository or package)
+
 ## Required controls for {K}
 
 | Control | Requirement |
