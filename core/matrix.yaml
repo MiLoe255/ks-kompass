@@ -1,0 +1,93 @@
+# KS-Kompass matrix: single source of truth for all adapters.
+# Criticality (K) is a property of the result: damage if it goes wrong.
+# Delegation (S) is a property of the task: how much autonomy the AI has earned on it.
+# The compass classifies. It does not check, certify or attest anything.
+version: 1
+
+criticality:
+  K1:
+    label: "low"
+    definition: "A defect has no consequence or is trivially reversible."
+    examples: ["internal tools", "prototypes", "R&D spikes", "UI cosmetics", "documentation"]
+    reversibility: "immediately reversible"
+  K2:
+    label: "standard"
+    definition: "A defect disrupts users or the business but can be repaired."
+    examples: ["customer features", "standard business logic", "reports"]
+    reversibility: "reversible with effort"
+  K3:
+    label: "critical"
+    definition: "A defect costs money, data, security or compliance."
+    examples: ["payments", "authentication and authorization", "data migration", "irreversible actions", "personal data", "regulated domains"]
+    reversibility: "hard or impossible to reverse"
+
+classification_rules:
+  - "Classify by damage if it goes wrong, not by implementation effort."
+  - "When in doubt, go one level up. If a K3 effect cannot be ruled out, it is K3."
+  - "It is a one-minute decision, not an assessment."
+
+delegation:
+  S1:
+    label: "direct"
+    ai_role: "Implements exactly what is specified, line by line."
+    human_role: "Specifies completely, reviews every line."
+    when: "Unknown terrain, no track record."
+  S2:
+    label: "coach"
+    ai_role: "Drafts, iterates closely on feedback."
+    human_role: "Tight loop, reviews each component."
+    when: "New terrain, growing track record."
+  S3:
+    label: "support"
+    ai_role: "Implements independently within the spec."
+    human_role: "Reviews at module boundaries and at the gate."
+    when: "Proven terrain on this type of work."
+  S4:
+    label: "delegate"
+    ai_role: "Works autonomously within guardrails, implements, tests and self-reviews."
+    human_role: "Reviews only the result and the gates."
+    when: "Proven terrain, clear machine-readable guardrails."
+
+delegation_rules:
+  - "Autonomy is earned, not assumed. Raise S only after repeated reliable results on this type of work."
+  - "Lowering S is always allowed and needs no justification."
+  - "Without machine-readable guardrails (coding standards or agent rules file, contracts, automated tests, CI checks, secret scanning) the maximum is S2, regardless of K."
+  - "The cap per K below may not be exceeded."
+
+# Required controls per criticality level. Each level includes the levels below it.
+matrix:
+  max_delegation:
+    label: "Maximum delegation"
+    K1: "S4"
+    K2: "S3"
+    K3: "S2 (S3 only with complete guardrails and a proven track record on this type of work)"
+  contracts:
+    label: "Contracts (interface, data, error behaviour)"
+    K1: "optional"
+    K2: "at every module boundary touched"
+    K3: "always, covering interface, data and error behaviour"
+  tests:
+    label: "Tests"
+    K1: "smoke test"
+    K2: "unit tests on the core logic"
+    K3: "unit, integration and contract tests"
+  review:
+    label: "Review"
+    K1: "AI self-review plus spot check by a human"
+    K2: "second person reviews; the author does not merge their own change"
+    K3: "second person reviews plus an independent AI review with fresh context, without the first run's reasoning"
+  traceability:
+    label: "Traceability"
+    K1: "intent to code"
+    K2: "requirement to spec to pull request"
+    K3: "full two-way chain including test to requirement"
+  gate:
+    label: "Gate depth"
+    K1: "one-click self-check"
+    K2: "standard checklist"
+    K3: "full checklist plus sign-off by a named responsible person"
+  security:
+    label: "Security"
+    K1: "secret scan"
+    K2: "secret scan, access-rule and authentication checks"
+    K3: "secret scan, access-rule and authentication checks, dynamic testing, OWASP check, encryption check"

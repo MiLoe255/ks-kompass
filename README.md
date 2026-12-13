@@ -1,0 +1,63 @@
+# KS Kompass
+
+**Scale review depth to what is at stake.** KS Kompass classifies every feature by **criticality** (K1 to K3: damage if it goes wrong) and **AI delegation** (S1 to S4: autonomy the AI has earned on this type of work). The level decides which contracts, tests, reviews and sign-offs the plan must contain before the agent writes code.
+
+Uniform gates make teams choose between rubber-stamping and red tape. A docs fix does not need the same ceremony as a password reset. KS Kompass makes that difference explicit, writes it down next to the spec, and gives leadership a one-page report they can read without opening the repository.
+
+Available for **GitHub Spec Kit** (extension) and **OpenSpec** (preset with the `ks-gated` schema).
+
+> The compass classifies. It does not check, certify or attest anything. Gates in Spec Kit and OpenSpec are instructions the coding agent follows, not locks. Binding enforcement belongs in CI and merge rules.
+
+## The matrix
+
+| | K1 low | K2 standard | K3 critical |
+|---|---|---|---|
+| Maximum AI delegation | S4 | S3 | S2 (S3 only with complete guardrails and a proven track record) |
+| Contracts | optional | at every module boundary touched | always: interface, data, error behaviour |
+| Tests | smoke | unit tests on core logic | unit, integration, contract |
+| Review | AI self-review plus spot check | second person, no self-merge | second person plus independent AI review with fresh context |
+| Traceability | intent to code | requirement to spec to PR | full two-way chain incl. test to requirement |
+| Gate depth | one-click self-check | standard checklist | full checklist plus named sign-off |
+| Security | secret scan | plus access-rule and authentication checks | plus dynamic testing, OWASP, encryption |
+
+Without machine-readable guardrails (agent rules file, automated tests, CI checks, secret scanning) the maximum delegation is **S2** for every K. When in doubt, go one level up. Full definitions: [`core/matrix.yaml`](core/matrix.yaml), questions: [`core/questions.yaml`](core/questions.yaml), example: [`docs/examples/walkthrough.md`](docs/examples/walkthrough.md).
+
+## Spec Kit
+
+Requires Spec Kit 1.0 or later.
+
+```bash
+specify extension add ks-kompass --from https://github.com/MiLoe255/ks-kompass/releases/download/v0.1.0/ks-kompass-0.1.0.zip
+```
+
+| Hook | Command | Mandatory | What it does |
+|---|---|---|---|
+| `before_plan` | `speckit.ks-kompass.classify` | yes | proposes K and S, asks you to confirm, writes `specs/<feature>/ks-kompass.md` |
+| `before_implement` | `speckit.ks-kompass.gate` | yes | checks plan and tasks against the required controls, proposes missing tasks, sets the working mode for the agent |
+| `after_implement` | `speckit.ks-kompass.report` | offered | writes `ks-kompass-report.md`, one page for leadership |
+
+Configuration: `.specify/extensions/ks-kompass/ks-kompass-config.yml` (`language: en|de`, `report.enabled`, `report.contact`, `report.link`).
+
+## OpenSpec
+
+Requires OpenSpec 2.x (presets).
+
+```bash
+openspec preset add ks-gated https://github.com/MiLoe255/ks-kompass
+```
+
+New changes then use the `ks-gated` schema: `spec-driven` plus a `classification` artifact that `tasks` and `apply` require. Apply stays blocked until `classification.md` exists; a lifecycle action asks for a named confirmation before implementing, and another offers the leadership report afterwards.
+
+OpenSpec 1.x: copy `schemas/ks-gated/` into `openspec/schemas/` and set `schema: ks-gated` in `openspec/config.yaml`.
+
+## Maintenance
+
+Maintained in about two hours a week. No support commitment, no compatibility promise for every Spec Kit or OpenSpec release. Issues with a reproducible case are welcome. No telemetry: nothing leaves your repository.
+
+## Für Entwicklungsleitungen und Geschäftsführungen
+
+Der KS Kompass stuft jedes Feature nach Kritikalität und KI-Delegation ein und legt fest, welche Prüfungen der Plan enthalten muss. Am Ende steht ein einseitiger Bericht für die Leitung. Was er nicht sehen kann: wie Reviews und Freigaben im Team tatsächlich laufen und ob die Leitplanken in CI durchgesetzt sind. Dafür gibt es die Standortbestimmung „KI-gestützte Entwicklung“: [prostructive.de](https://prostructive.de)
+
+## License
+
+Apache-2.0, see [LICENSE](LICENSE) and [NOTICE](NOTICE). Author: Michael Löbbecke, PROSTRUCTIVE.

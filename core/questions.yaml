@@ -1,0 +1,36 @@
+# One-minute classification. Ask in this order. Stop as soon as a rule fires.
+version: 1
+criticality:
+  - id: q1
+    en: "Does the work package process or produce money, personal data, credentials or access rights?"
+    de: "Verarbeitet oder erzeugt das Arbeitspaket Geld, personenbezogene Daten, Zugangsdaten oder Berechtigungen?"
+    if_yes: "K3"
+  - id: q2
+    en: "Is the change irreversible once it runs (data migration, deletion, external side effects)?"
+    de: "Ist die Änderung nach dem Lauf nicht mehr umkehrbar (Datenmigration, Löschung, Wirkung nach außen)?"
+    if_yes: "K3"
+  - id: q3
+    en: "Can a defect be undone within minutes, without data loss and without any user noticing?"
+    de: "Lässt sich ein Fehler binnen Minuten rückgängig machen, ohne Datenverlust und ohne dass ein Nutzer es merkt?"
+    if_yes: "K1"
+  - id: q4
+    en: "Does it affect customer trust or business processes, but stays technically repairable?"
+    de: "Berührt es Kundenvertrauen oder Geschäftsprozesse, bleibt aber technisch reparierbar?"
+    if_yes: "K2"
+  - id: q5
+    en: "Is there still doubt after these questions?"
+    de: "Bleibt nach diesen Fragen ein Zweifel?"
+    if_yes: "one level above the lowest plausible level"
+delegation:
+  - id: d1
+    en: "Are machine-readable guardrails active in this repository (agent rules file or coding standards, automated tests, CI checks, secret scanning)?"
+    de: "Sind im Repository maschinenlesbare Leitplanken aktiv (Regeldatei für Agenten oder Coding Standards, automatisierte Tests, CI-Prüfungen, Secret-Scan)?"
+    if_no: "cap at S2"
+  - id: d2
+    en: "Has the AI repeatedly delivered reliable results on this type of work in this codebase?"
+    de: "Hat die KI auf dieser Art Arbeit in dieser Codebasis wiederholt verlässlich geliefert?"
+    if_no: "S1 for unknown terrain, S2 for new but related terrain"
+  - id: d3
+    en: "Which level would the responsible person sign off on without hesitation?"
+    de: "Welche Stufe würde die verantwortliche Person ohne Zögern freigeben?"
+    note: "Take the lowest of: answer to d3, guardrail cap, matrix cap for K."

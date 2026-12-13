@@ -1,0 +1,27 @@
+KS Kompass
+Copyright 2026 Michael Löbbecke, PROSTRUCTIVE Consulting & Management
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+The names "KS Kompass" and "PROSTRUCTIVE" are not licensed under it
+(Apache License 2.0, section 6).
+
+Third-party material:
+
+- schemas/ks-gated/ is generated from the "spec-driven" schema and templates of
+  OpenSpec (https://github.com/Fission-AI/OpenSpec),
+  Copyright (c) 2025 Fission AI Inc, MIT License. The MIT notice applies to
+  those parts:
+
+  Permission is hereby granted, free of charge, to any person obtaining a copy
+  of this software and associated documentation files (the "Software"), to deal
+  in the Software without restriction, including without limitation the rights
+  to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+  copies of the Software, and to permit persons to whom the Software is
+  furnished to do so, subject to the following conditions: The above copyright
+  notice and this permission notice shall be included in all copies or
+  substantial portions of the Software. THE SOFTWARE IS PROVIDED "AS IS",
+  WITHOUT WARRANTY OF ANY KIND.
+
+- The contract-first idea in the K2/K3 rows adapts concepts from
+  Stratovate AI-SDLC by Thomas Löchte (https://github.com/ThomasStratovate/AI_SDLC),
+  CC BY 4.0.

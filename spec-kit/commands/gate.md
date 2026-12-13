@@ -1,0 +1,36 @@
+---
+description: "Check plan and tasks against the controls required for the classified level."
+---
+
+# KS Kompass: gate
+
+This gate is an instruction to the coding agent, not a lock. Binding enforcement belongs in CI or the merge rules of the repository. Say so if asked.
+
+## User Input
+
+```text
+$ARGUMENTS
+```
+
+## Steps
+
+1. **Read the record.** Open `ks-kompass.md` in the active feature directory under `specs/`. If it does not exist, run __SPECKIT_COMMAND_KS-KOMPASS_CLASSIFY__ first and come back.
+
+2. **Check confirmation.** If `Confirmed-by:` is empty or `pending`, stop. Show K and S and ask the user to confirm. Do not start implementing until a person is named.
+
+3. **Check delegation.** If the stated S is above the cap for K in `.specify/extensions/ks-kompass/matrix.yaml`, lower it to the cap, tell the user, and update the record.
+
+4. **Check controls.** Read `plan.md` and `tasks.md`. For every control listed in the record (contracts, tests, review, traceability, gate depth, security), decide one of:
+   - **covered**: a task or plan section clearly delivers it; cite it
+   - **missing**: nothing delivers it
+   - **not checkable here**: it depends on people or settings outside the repository (for example who reviews, branch protection)
+
+5. **Report and act.** Print a short table with the three states. If anything is **missing**, propose the exact tasks to add to `tasks.md` and ask the user whether to add them. Do not proceed to implementation while a required control is missing, unless the user explicitly accepts the gap; record the acceptance with name and reason under `Accepted gaps` in `ks-kompass.md`.
+
+6. **Set the working mode for implement** according to S:
+   - **S1**: implement only what is specified, step by step, show every change before moving on
+   - **S2**: draft per component, stop for feedback after each component
+   - **S3**: implement within the spec, stop at module boundaries and before the final gate
+   - **S4**: implement, test and self-review; stop only at the gate
+
+   State the mode in one line, then continue with the command that triggered this hook.

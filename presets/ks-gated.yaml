@@ -1,0 +1,52 @@
+# KS Kompass preset for OpenSpec 2.x
+# Install: openspec preset add ks-gated https://github.com/MiLoe255/ks-kompass
+schema: ks-gated
+
+context: |
+  This project uses the KS Kompass: every change is classified by criticality
+  (K1 low, K2 standard, K3 critical: damage if it goes wrong) and AI delegation
+  (S1 direct, S2 coach, S3 support, S4 delegate: autonomy the AI has earned on
+  this type of work). The level decides review depth, tests and sign-off.
+  The compass classifies; it does not check, certify or attest.
+
+rules:
+  proposal:
+    - Name who and what is affected (users, data, money, access rights) and how reversible the change is. The classification builds on it.
+  classification:
+    - Propose K and S, ask the user to confirm. Never confirm K3 or anything above S2 yourself.
+    - K3 caps delegation at S2. Without machine-readable guardrails the cap is S2 for every K.
+  design:
+    - At K2 define a contract at every module boundary touched; at K3 define interface, data and error behaviour explicitly.
+  tasks:
+    - Every control listed in classification.md becomes a tracked task with its verification.
+
+operations:
+  apply:
+    guidance:
+      - Read classification.md before editing code and work in the mode its S level sets.
+  archive:
+    guidance:
+      - Before archiving, list any required control from classification.md that is not covered, with the name of whoever accepted the gap.
+
+lifecycle:
+  actions:
+    ks-confirm:
+      title: Confirm KS classification
+      instructions: |
+        Show K and S from classification.md with the required controls. If
+        `Confirmed-by:` is empty or `pending`, ask the user to confirm and enter a
+        name before implementing. At K3 do not proceed without a named person.
+    ks-report:
+      title: Write the KS leadership report
+      instructions: |
+        Offer a one-page report for engineering leadership next to the change:
+        classification, each required control as covered, missing or not
+        checkable here with evidence, open points, and the note that the report
+        classifies and lists but does not check, certify or attest.
+  triggers:
+    - on: change.apply.before
+      action: ks-confirm
+      mode: auto
+    - on: change.apply.completed
+      action: ks-report
+      mode: suggest

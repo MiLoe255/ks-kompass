@@ -1,0 +1,13 @@
+# KS Kompass configuration.
+# Keep keys single words: Spec Kit maps SPECKIT_KS_KOMPASS_<A>_<B> to a.b.
+
+# Language of the classification record and the leadership report: en | de
+language: en
+
+report:
+  # Offer the leadership report after implement.
+  enabled: true
+  # Include the short "independent review" note with a contact link at the end of the report.
+  contact: true
+  # Link used in that section. Replace with your own page if you fork this extension.
+  link: "https://prostructive.de"

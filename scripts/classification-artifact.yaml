@@ -1,0 +1,48 @@
+  - id: classification
+    generates: classification.md
+    description: KS classification - criticality K1-K3 and AI delegation S1-S4 with the controls they require
+    template: classification.md
+    instruction: |
+      Classify the change. The KS Kompass classifies; it does not check, certify or attest.
+
+      Criticality K is the damage if it goes wrong, not the effort. Ask in this order
+      and stop at the first rule that fires:
+      1. Does it process or produce money, personal data, credentials or access rights? -> K3
+      2. Is it irreversible once it runs (data migration, deletion, external effects)? -> K3
+      3. Can a defect be undone within minutes, without data loss and unnoticed by users? -> K1
+      4. Does it affect customer trust or business processes but stays repairable? -> K2
+      5. Still in doubt? -> one level above the lowest plausible level.
+      K1 low: no consequence or trivially reversible. K2 standard: disrupts users or the
+      business, repairable. K3 critical: costs money, data, security or compliance.
+
+      AI delegation S is how much autonomy the AI has earned on this type of work:
+      S1 direct (human specifies and reviews every line), S2 coach (AI drafts, human
+      reviews each component), S3 support (AI implements within the spec, human reviews
+      at module boundaries), S4 delegate (AI implements, tests and self-reviews within
+      guardrails, human reviews the result).
+      Caps: K1 max S4, K2 max S3, K3 max S2 (S3 only with complete guardrails and a proven
+      track record). Without machine-readable guardrails in the repository (agent rules
+      file, automated tests, CI checks, secret scanning) the cap is S2 regardless of K.
+      Take the lowest of guardrail cap, K cap and the honest track record.
+
+      Required controls per K (copy the row for the chosen K into the file):
+      - Contracts: K1 optional; K2 at every module boundary touched; K3 always, covering
+        interface, data and error behaviour
+      - Tests: K1 smoke test; K2 unit tests on the core logic; K3 unit, integration and
+        contract tests
+      - Review: K1 AI self-review plus human spot check; K2 second person reviews, author
+        does not merge their own change; K3 second person plus an independent AI review
+        with fresh context
+      - Traceability: K1 intent to code; K2 requirement to spec to pull request; K3 full
+        two-way chain including test to requirement
+      - Gate depth: K1 one-click self-check; K2 standard checklist; K3 full checklist plus
+        sign-off by a named responsible person
+      - Security: K1 secret scan; K2 plus access-rule and authentication checks; K3 plus
+        dynamic testing, OWASP check, encryption check
+
+      Propose, do not decide: present K and S with a two-line rationale each and ask the
+      user to confirm. Never confirm K3 or anything above S2 yourself. If no person
+      confirms, write `Confirmed-by: pending`. Apply will stop until a name is entered.
+    requires:
+      - proposal
+
