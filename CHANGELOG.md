@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.1 (unreleased)
+
+- Gate: reviews, spot checks and sign-offs by people count as "not checkable here" until someone is named; the gate no longer reports "all covered" while one is open. Found in a trial run on macOS.
+
 ## 0.2.0 (unreleased)
 
 - Explanations from one source: `core/guide.en.md`, `core/guide.de.md` and `core/matrix.de.yaml` generate `docs/guide.md`, `docs/leitfaden.md` and `docs/index.html` (single local page, no external requests, colored K×S grid and level picker with cap warning) via `scripts/build_docs.py`.

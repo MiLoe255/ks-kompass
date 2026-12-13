@@ -25,6 +25,8 @@ $ARGUMENTS
    - **missing**: nothing delivers it
    - **not checkable here**: it depends on people or settings outside the repository (for example who reviews, branch protection)
 
+   A review, spot check or sign-off by a person is always **not checkable here** until the record or the pull request names who did it. A task that schedules it does not make it covered. Never write "all covered" while such an item is open.
+
 5. **Report and act.** Print a short table with the three states. If anything is **missing**, propose the exact tasks to add to `tasks.md` and ask the user whether to add them. Do not proceed to implementation while a required control is missing, unless the user explicitly accepts the gap; record the acceptance with name and reason under `Accepted gaps` in `ks-kompass.md`.
 
 6. **Set the working mode for implement** according to S:
