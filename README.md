@@ -65,7 +65,7 @@ OpenSpec 1.x: copy `schemas/ks-gated/` into `openspec/schemas/` and set `schema:
 
 ## Maintenance
 
-Maintained in about two hours a week. No support commitment, no compatibility promise for every Spec Kit or OpenSpec release. Issues with a reproducible case are welcome. No telemetry: nothing leaves your repository.
+Maintained in about two hours a week. No support commitment, no compatibility promise for every Spec Kit or OpenSpec release. Issues with a reproducible case are welcome. No telemetry: nothing leaves your repository. Spec Kit and OpenSpec have their own settings; OpenSpec collects anonymous usage stats unless you set `OPENSPEC_TELEMETRY=0`.
 
 ## Für Entwicklungsleitungen und Geschäftsführungen
 
