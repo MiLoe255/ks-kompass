@@ -19,13 +19,17 @@ UI = {
            "control": "Control", "title": "KS Kompass guide", "pick": "Pick a level",
            "result": "What this means", "mode": "Working mode", "over": "exceeds the cap for",
            "cap": "Cap", "note": "The compass classifies. It does not check, certify or attest anything.",
-           "local": "Local file, no external requests."},
+           "local": "Local file, no external requests.",
+           "grid": "Which delegation fits which criticality", "ok": "allowed", "cond": "only with complete guardrails and proven record",
+           "no": "above the cap", "gridnote": "Without machine-readable guardrails every row ends at S2. Click a cell to see what it means."},
     "de": {"level": "Stufe", "label": "Name", "definition": "Bedeutung", "examples": "Beispiele",
            "reversibility": "Umkehrbarkeit", "ai": "KI macht", "human": "Mensch macht", "when": "Wann",
            "control": "Maßnahme", "title": "KS Kompass Leitfaden", "pick": "Stufe wählen",
            "result": "Was das bedeutet", "mode": "Arbeitsweise", "over": "überschreitet die Obergrenze für",
            "cap": "Obergrenze", "note": "Der Kompass stuft ein. Er prüft, zertifiziert und bescheinigt nichts.",
-           "local": "Lokale Datei, keine externen Abrufe."},
+           "local": "Lokale Datei, keine externen Abrufe.",
+           "grid": "Welche Delegation zu welcher Kritikalität passt", "ok": "erlaubt", "cond": "nur mit vollständigen Leitplanken und Nachweis",
+           "no": "über der Obergrenze", "gridnote": "Ohne maschinenlesbare Leitplanken endet jede Zeile bei S2. Ein Klick auf ein Feld zeigt, was es bedeutet."},
 }
 
 
@@ -116,7 +120,8 @@ def md_to_html(md, lang):
                 rows.append([c.strip() for c in lines[i].strip("|").split("|")])
                 i += 1
             head, body = rows[0], rows[2:]
-            t = ["<table><thead><tr>" + "".join(f"<th>{inline(c)}</th>" for c in head) + "</tr></thead><tbody>"]
+            t = ["<table><thead><tr>" + "".join(
+                (f'<th class="k{c[1]}">' if re.fullmatch(r"K[1-3]", c) else "<th>") + f"{inline(c)}</th>" for c in head) + "</tr></thead><tbody>"]
             for r in body:
                 rid = re.sub(r"\*", "", r[0])
                 anchor = f' id="{lang}-{rid.lower()}"' if re.fullmatch(r"[KS]\d", rid) else ""
@@ -144,8 +149,10 @@ def mode_text(m, lang):
 
 
 CSS = """
-:root{--fg:#1d2430;--muted:#5b6575;--line:#d8dde5;--bg:#fff;--soft:#f3f5f8;--accent:#1f5f8b;--warn:#a33a1d}
-@media (prefers-color-scheme:dark){:root{--fg:#e6e9ee;--muted:#9aa4b2;--line:#34404f;--bg:#141a21;--soft:#1c242e;--accent:#6fb0dd;--warn:#ff8f6b}}
+:root{--fg:#1d2430;--muted:#5b6575;--line:#d8dde5;--bg:#fff;--soft:#f3f5f8;--accent:#1f5f8b;--warn:#a33a1d;
+--ok:#cfe9d6;--stripe:rgba(255,255,255,.35);--cond:#f6dfa4;--no:#e9ecf0;--k1:#3f9b5b;--k2:#d39b1e;--k3:#c2452d}
+@media (prefers-color-scheme:dark){:root{--fg:#e6e9ee;--muted:#9aa4b2;--line:#34404f;--bg:#141a21;--soft:#1c242e;--accent:#6fb0dd;--warn:#ff8f6b;
+--ok:#1f4a2e;--stripe:rgba(255,255,255,.06);--cond:#5a4813;--no:#232b35;--k1:#5cc47e;--k2:#e6b43c;--k3:#ef6a4f}}
 *{box-sizing:border-box}body{margin:0;font:16px/1.55 system-ui,-apple-system,Segoe UI,sans-serif;color:var(--fg);background:var(--bg)}
 header{border-bottom:1px solid var(--line);padding:16px 24px;display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 header h1{font-size:20px;margin:0}main{max-width:980px;margin:0 auto;padding:8px 24px 48px}
@@ -157,6 +164,18 @@ th{background:var(--soft)}tr:target{outline:2px solid var(--accent)}code{backgro
 .tool{border:1px solid var(--line);border-radius:10px;padding:16px;margin:20px 0;background:var(--soft)}
 .picker{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0}.picker span{min-width:24px;font-weight:600;align-self:center}
 .warn{color:var(--warn);font-weight:600}.foot{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid var(--line);padding-top:12px}
+.grid-wrap{margin:0 0 16px}.grid{display:grid;grid-template-columns:110px repeat(4,1fr);gap:6px;margin:10px 0}
+.colh,.rowh{display:flex;flex-direction:column;justify-content:center;padding:6px 8px;font-size:14px}.colh{text-align:center}
+.rowh{border-left:6px solid;background:var(--bg);border-radius:6px}.rowh.k1{border-color:var(--k1)}.rowh.k2{border-color:var(--k2)}.rowh.k3{border-color:var(--k3)}
+.colh small,.rowh small{color:var(--muted)}
+.cell{font:inherit;border:2px solid transparent;border-radius:8px;padding:10px 6px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;color:var(--fg);min-height:64px}
+.cell small{font-size:12px;line-height:1.25;text-align:center}
+.cell.ok{background:var(--ok)}.cell.cond{background:var(--cond);background-image:repeating-linear-gradient(45deg,transparent 0 6px,var(--stripe) 6px 9px)}.cell.no{background:var(--no);color:var(--muted)}
+.cell[aria-pressed=true]{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}
+.lg{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin:0 4px 0 10px}.lg.ok{background:var(--ok)}.lg.cond{background:var(--cond)}.lg.no{background:var(--no)}
+.legend{font-size:13px;color:var(--muted);margin:4px 0}
+th.k1{box-shadow:inset 0 -4px var(--k1)}th.k2{box-shadow:inset 0 -4px var(--k2)}th.k3{box-shadow:inset 0 -4px var(--k3)}
+@media (max-width:600px){.grid{grid-template-columns:64px repeat(4,1fr);gap:4px}.cell small{font-size:10.5px}}
 [data-lang]{display:none}body.en [data-lang=en],body.de [data-lang=de]{display:block}
 """
 
@@ -170,6 +189,7 @@ function setLang(l){lang=l;document.body.className=l;document.documentElement.la
 document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));render();}
 function render(){const m=D[lang],t=D.ui[lang];
 document.querySelectorAll('.picker button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===K||b.dataset.v===S));
+document.querySelectorAll('.cell').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===K&&b.dataset.s===S));
 const capNum=+m.matrix.max_delegation[K].match(/S(\\d)/)[1];const sNum=+S[1];
 let h='<h3>'+t.result+': '+K+' ('+m.criticality[K].label+') × '+S+' ('+m.delegation[S].label+')</h3>';
 h+='<p>'+esc(m.criticality[K].definition)+'</p>';
@@ -180,8 +200,38 @@ document.querySelectorAll('.ks-result').forEach(e=>e.innerHTML=h+'</tbody></tabl
 function esc(s){return String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));}
 document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>setLang(b.dataset.l));
 document.querySelectorAll('.picker button').forEach(b=>b.onclick=()=>{if(b.dataset.v[0]==='K')K=b.dataset.v;else S=b.dataset.v;render();});
+document.querySelectorAll('.cell').forEach(b=>b.onclick=()=>{K=b.dataset.k;S=b.dataset.s;render();});
 setLang(lang);
 """
+
+
+def cell_state(cap_text, s):
+    nums = [int(x) for x in re.findall(r"S(\d)", cap_text)]
+    if s <= nums[0]:
+        return "ok"
+    if s in nums[1:]:
+        return "cond"
+    return "no"
+
+
+def grid_html(m, lang):
+    t = UI[lang]
+    rows = []
+    for k in ("K3", "K2", "K1"):
+        c = m["criticality"][k]
+        cap = m["matrix"]["max_delegation"][k]
+        cells = "".join(
+            f'<button class="cell {cell_state(cap, i)}" data-k="{k}" data-s="S{i}" '
+            f'title="{k} × S{i}: {t[cell_state(cap, i)]}">'
+            f'<b>S{i}</b><small>{t[cell_state(cap, i)]}</small></button>'
+            for i in (1, 2, 3, 4))
+        rows.append(f'<div class="rowh k{k[1]}"><b>{k}</b><small>{html.escape(c["label"])}</small></div>{cells}')
+    head = '<div></div>' + "".join(
+        f'<div class="colh"><b>S{i}</b><small>{html.escape(m["delegation"][f"S{i}"]["label"])}</small></div>' for i in (1, 2, 3, 4))
+    legend = "".join(f'<span class="lg {x}"></span>{t[x]} ' for x in ("ok", "cond", "no"))
+    return (f'<figure class="grid-wrap"><figcaption><strong>{t["grid"]}</strong></figcaption>'
+            f'<div class="grid">{head}{"".join(rows)}</div>'
+            f'<p class="legend">{legend}</p><p class="legend">{t["gridnote"]}</p></figure>')
 
 
 def render_html(md, m):
@@ -189,7 +239,7 @@ def render_html(md, m):
     parts = []
     for lang in ("en", "de"):
         t = UI[lang]
-        tool = (f'<div class="tool"><strong>{t["pick"]}</strong>'
+        tool = (f'<div class="tool">{grid_html(m[lang], lang)}<strong>{t["pick"]}</strong>'
                 '<div class="picker"><span>K</span>' + "".join(f'<button data-v="K{i}">K{i}</button>' for i in (1, 2, 3)) +
                 '</div><div class="picker"><span>S</span>' + "".join(f'<button data-v="S{i}">S{i}</button>' for i in (1, 2, 3, 4)) +
                 '</div><div class="ks-result"></div></div>')

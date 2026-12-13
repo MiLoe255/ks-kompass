@@ -2,7 +2,7 @@
 
 ## 0.2.0 (unreleased)
 
-- Explanations from one source: `core/guide.en.md`, `core/guide.de.md` and `core/matrix.de.yaml` generate `docs/guide.md`, `docs/leitfaden.md` and `docs/index.html` (single local page, no external requests, level picker with cap warning) via `scripts/build_docs.py`.
+- Explanations from one source: `core/guide.en.md`, `core/guide.de.md` and `core/matrix.de.yaml` generate `docs/guide.md`, `docs/leitfaden.md` and `docs/index.html` (single local page, no external requests, colored K×S grid and level picker with cap warning) via `scripts/build_docs.py`.
 - Spec Kit: new command `speckit.ks-kompass.explain`; classify gives a five-line introduction on first use, three lines on what the levels mean, and a rule for disagreement; the record gets a "What this means" section. The package ships `docs/`.
 - OpenSpec: preset context explains S modes, caps and frequent questions; classification gets "What this means" and rules for questions and disagreement.
 
