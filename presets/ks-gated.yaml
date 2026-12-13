@@ -60,6 +60,10 @@ lifecycle:
         Show K and S from classification.md with the required controls. If
         `Confirmed-by:` is empty or `pending`, ask the user to confirm and enter a
         name before implementing. At K3 do not proceed without a named person.
+        If `Confirmed-for` is set, hash proposal.md the same way (first 12
+        characters of SHA-256). If it differs, the proposal changed after
+        confirmation: say what changed, check K and S, and ask for a new
+        confirmation. Never confirm on the person's behalf.
     ks-report:
       title: Write the KS leadership report
       instructions: |

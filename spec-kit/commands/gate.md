@@ -16,7 +16,7 @@ $ARGUMENTS
 
 1. **Read the record.** Open `ks-kompass.md` in the active feature directory under `specs/`. If it does not exist, run __SPECKIT_COMMAND_KS-KOMPASS_CLASSIFY__ first and come back.
 
-2. **Check confirmation.** If `Confirmed-by:` is empty or `pending`, stop. Show K and S and ask the user to confirm. Do not start implementing until a person is named.
+2. **Check confirmation.** If `Confirmed-by:` is empty or `pending`, stop. Show K and S and ask the user to confirm. Do not start implementing until a person is named. If `Confirmed-for` is set, compute the same hash of `spec.md` now: `sha256sum <file> | cut -c1-12` (macOS: `shasum -a 256 <file> | cut -c1-12`). If it differs, the spec changed after confirmation: show what changed in one or two lines, check whether K or S still hold, and ask the person to confirm again; then update `Confirmed-by` and `Confirmed-for`. Do not reconfirm on the person's behalf.
 
 3. **Check delegation.** If the stated S is above the cap for K in `.specify/extensions/ks-kompass/matrix.yaml`, lower it to the cap, tell the user, and update the record.
 

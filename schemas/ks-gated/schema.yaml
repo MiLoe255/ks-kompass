@@ -247,6 +247,8 @@ artifacts:
       Propose, do not decide: present K and S with a two-line rationale each and ask the
       user to confirm. Never confirm K3 or anything above S2 yourself. If no person
       confirms, write `Confirmed-by: pending`. Apply will stop until a name is entered.
+      When a person confirms, write the first 12 characters of the SHA-256 of proposal.md
+      under `Confirmed-for` (sha256sum, or shasum -a 256 on macOS).
 
       Fill "What this means" in three lines: what the AI does and what the person does at
       the confirmed S, and the strictest control at K. Close your message with one line on

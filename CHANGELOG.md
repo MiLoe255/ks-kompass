@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.0 (unreleased)
+
+- Confirmation is bound to the spec: the record stores the first 12 characters of the SHA-256 of `spec.md` (Spec Kit) or `proposal.md` (OpenSpec) at confirmation. Gate and the OpenSpec confirm action ask for a new confirmation when the file changed since. Idea taken from the sizing extension's approval hashes.
+- README: origin section.
+
 ## 0.2.1 (unreleased)
 
 - Gate: reviews, spot checks and sign-offs by people count as "not checkable here" until someone is named; the gate no longer reports "all covered" while one is open. Found in a trial run on macOS.

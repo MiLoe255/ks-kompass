@@ -8,6 +8,7 @@
 | Guardrails found | {e.g. AGENTS.md, CI workflow, unit tests, secret scan; or "none"} |
 | Proposed by | {agent / person} |
 | Confirmed-by | {name, or "pending"} |
+| Confirmed-for | {proposal.md sha256, first 12 characters, at confirmation} |
 | Date | {YYYY-MM-DD} |
 
 ## Rationale
