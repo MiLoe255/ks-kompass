@@ -22,8 +22,10 @@ The KS Kompass is maintained in about two hours a week. Contributions that fit t
    ```bash
    python3 scripts/build_docs.py
    python3 scripts/build_openspec.py "$(npm root -g)/@fission-ai/openspec"
+   python3 -m unittest discover -s tests
    scripts/package_speckit.sh
    ```
+   CI runs the same on every pull request. A change to the record format needs a test in `tests/test_ks_check.py`.
 4. Test on one real project with Spec Kit or OpenSpec and say so in the pull request.
 
 By contributing you agree that your contribution is licensed under Apache-2.0.

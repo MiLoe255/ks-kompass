@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.4.0 (unreleased)
+
+- Record check `ks_check.py` (standard library only): validates K, S, the cap per K, guardrails above S2, a named confirmation and the spec hash, with stable finding codes KS001 to KS009, JSON output and exit codes for CI. Shipped in the Spec Kit package as `scripts/ks-check.py`; the gate runs it first and the hash is computed with it instead of `sha256sum`/`shasum`.
+- GitHub Action (`uses: MiLoe255/ks-kompass@v0.4.0`) to make the record a required status check, for Spec Kit and OpenSpec. Closes the gap that OpenSpec only checks whether `classification.md` exists.
+- Classify and the OpenSpec classification artifact keep the table field names unchanged in German records.
+- CI for this repository: unit tests, docs check, package contents, install into a fresh Spec Kit project, the action on itself.
+- SECURITY.md.
+
 ## 0.3.0 (unreleased)
 
 - Confirmation is bound to the spec: the record stores the first 12 characters of the SHA-256 of `spec.md` (Spec Kit) or `proposal.md` (OpenSpec) at confirmation. Gate and the OpenSpec confirm action ask for a new confirmation when the file changed since. Idea taken from the sizing extension's approval hashes.

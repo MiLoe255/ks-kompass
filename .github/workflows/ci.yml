@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install PyYAML for the docs check
+        run: pip install pyyaml
+      - name: Unit tests for the record check
+        run: python3 -m unittest discover -s tests -v
+      - name: Generated docs are up to date
+        run: python3 scripts/build_docs.py --check
+      - name: Build the Spec Kit package
+        run: bash scripts/package_speckit.sh
+      - name: Package contains what the manifest declares
+        run: |
+          for f in extension.yml commands/classify.md commands/gate.md commands/report.md commands/explain.md \
+                   templates/classification.md scripts/ks-check.py matrix.yaml docs/index.html; do
+            unzip -l dist/ks-kompass.zip | grep -q " $f$" || { echo "missing in package: $f"; exit 1; }
+          done
+      - name: Install into a fresh Spec Kit project
+        run: |
+          pip install "specify-cli>=1.5,<2"
+          mkdir -p /tmp/pkg /tmp/proj && unzip -q dist/ks-kompass.zip -d /tmp/pkg
+          cd /tmp/proj && git init -q
+          specify init --here --integration claude --force
+          specify extension add --dev /tmp/pkg
+          test -f .specify/extensions/ks-kompass/scripts/ks-check.py
+      - name: The action runs on its own repository
+        uses: ./

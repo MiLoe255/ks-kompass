@@ -59,9 +59,37 @@ openspec preset add ks-gated https://github.com/MiLoe255/ks-kompass
 
 New changes then use the `ks-gated` schema: `spec-driven` plus a `classification` artifact that `tasks` and `apply` require. Apply stays blocked until `classification.md` exists; a lifecycle action asks for a named confirmation before implementing, and another offers the leadership report afterwards.
 
-Note: OpenSpec marks an artifact done as soon as its file exists. If `tasks.md` was written before `classification.md`, regenerate the tasks after classifying so the required controls become tracked tasks. A `Confirmed-by: pending` record does not block the CLI; the lifecycle action asks the agent to wait for a named person.
+Note: OpenSpec marks an artifact done as soon as its file exists. If `tasks.md` was written before `classification.md`, regenerate the tasks after classifying so the required controls become tracked tasks. A `Confirmed-by: pending` record does not block the CLI; the lifecycle action asks the agent to wait for a named person, and the CI check below blocks the merge.
 
 OpenSpec 1.x: copy `schemas/ks-gated/` into `openspec/schemas/` and set `schema: ks-gated` in `openspec/config.yaml`.
+
+## Enforce in CI
+
+The hooks and lifecycle actions instruct the coding agent; they do not lock anything. To make the record binding, run the record check as a required status check. It needs only Python 3.8 and reads `specs/*/ks-kompass.md` and `openspec/changes/*/classification.md`.
+
+```yaml
+# .github/workflows/ks-kompass.yml
+name: KS Kompass
+on: pull_request
+jobs:
+  ks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: MiLoe255/ks-kompass@v0.4.0
+```
+
+It fails when K or S is missing, S exceeds the cap for K, S is above S2 without guardrails, no person is named under `Confirmed-by`, or `spec.md`/`proposal.md` changed after confirmation. Set `with: strict: "true"` to fail on warnings too. Locally: `python3 .specify/extensions/ks-kompass/scripts/ks-check.py` (Spec Kit) or `python3 tools/ks_check.py --root <repo>` from a checkout of this repository. It checks the record, not the code.
+
+| Code | Severity | Meaning |
+|---|---|---|
+| KS001, KS002 | error | K or S missing or invalid |
+| KS003 | error (K3/S3: warning) | S above the cap for K |
+| KS004 | error | S3 or S4 without machine-readable guardrails |
+| KS005 | error | no person confirmed K and S |
+| KS006 | warning (malformed: error) | no confirmation hash |
+| KS007 | error | spec changed after confirmation |
+| KS008, KS009 | warning | template fields left open, spec file not found |
 
 ## Origin
 

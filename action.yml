@@ -1,0 +1,33 @@
+name: "KS Kompass record check"
+description: "Fails the build when a KS classification record is incomplete, exceeds its delegation cap or the spec changed after confirmation."
+author: "Michael Löbbecke, PROSTRUCTIVE"
+branding:
+  icon: "compass"
+  color: "blue"
+inputs:
+  root:
+    description: "Repository directory to scan for specs/*/ks-kompass.md and openspec/changes/*/classification.md"
+    required: false
+    default: "."
+  strict:
+    description: "Treat warnings as errors (true/false)"
+    required: false
+    default: "false"
+runs:
+  using: "composite"
+  steps:
+    - name: Check KS records
+      shell: bash
+      env:
+        KS_ROOT: ${{ inputs.root }}
+        KS_STRICT: ${{ inputs.strict }}
+        KS_TOOL: ${{ github.action_path }}/tools/ks_check.py
+      run: |
+        args=(--root "$KS_ROOT")
+        [ "$KS_STRICT" = "true" ] && args+=(--strict)
+        set +e
+        python3 "$KS_TOOL" "${args[@]}" | tee ks-check.txt
+        rc=${PIPESTATUS[0]}
+        { echo '### KS Kompass record check'; echo '```'; cat ks-check.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+        rm -f ks-check.txt
+        exit "$rc"

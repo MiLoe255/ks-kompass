@@ -2,7 +2,7 @@ schema_version: "1.0"
 extension:
   id: "ks-kompass"
   name: "KS Kompass"
-  version: "0.3.0"
+  version: "0.4.0"
   description: "Classifies each feature by criticality (K1-K3) and AI delegation (S1-S4) and scales review, tests and sign-off to match."
   author: "Michael Löbbecke, PROSTRUCTIVE"
   repository: "https://github.com/MiLoe255/ks-kompass"
@@ -37,6 +37,11 @@ provides:
     - name: "ks-kompass-report-de"
       file: "templates/report.de.md"
       description: "One-page leadership report (de)."
+  scripts:
+    - name: "ks-check"
+      file: "scripts/ks-check.py"
+      description: "Deterministic record check: K, S, cap, confirmation and spec hash. Also usable in CI."
+      executable: true
   config:
     - name: "ks-kompass-config.yml"
       template: "config-template.yml"
