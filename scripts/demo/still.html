@@ -1,0 +1,22 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:var(--w);height:var(--h);background:#0f1724;color:#e6edf3;font-family:"DejaVu Sans",sans-serif;display:flex;align-items:center;padding:0 70px;gap:56px;overflow:hidden}
+.l{flex:1}.k{color:#9fb0c3;font-size:20px;letter-spacing:.5px;font-weight:600;margin-bottom:18px}
+h1{font-size:50px;line-height:1.14;margin-bottom:20px}.acc{color:#2f81f7}
+p{font-size:22px;color:#9fb0c3;line-height:1.4}.u{margin-top:24px;font-family:"DejaVu Sans Mono",monospace;font-size:20px;color:#79c0ff}
+table{border-collapse:separate;border-spacing:6px}td,th{width:64px;height:58px;text-align:center;border-radius:8px;font-size:20px}
+th{color:#9fb0c3;height:30px;font-size:17px}td.y{background:#1f4d2e;color:#7ee787}td.m{background:#4d3f12;color:#e3b341}td.n{background:#4a1d1f;color:#ff7b72}
+td.sel{outline:3px solid #fff;outline-offset:-2px}
+</style></head><body><div class="l"><div class="k" id="k"></div><h1 id="h"></h1><p id="p"></p><div class="u" id="u"></div></div>
+<table><tr><th></th><th>S1</th><th>S2</th><th>S3</th><th>S4</th></tr>
+<tr><th>K1</th><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr>
+<tr><th>K2</th><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td><td class="n">✗</td></tr>
+<tr><th>K3</th><td class="y">✓</td><td class="y sel">✓</td><td class="m">?</td><td class="n">✗</td></tr></table>
+<script>
+const q=new URLSearchParams(location.search),de=q.get('lang')==='de';
+document.body.style.setProperty('--w',q.get('w')+'px');document.body.style.setProperty('--h',q.get('h')+'px');
+k.textContent=de?'KS KOMPASS · SPEC KIT · OPENSPEC':'KS KOMPASS · SPEC KIT · OPENSPEC';
+h.innerHTML=de?'Wie viel darf die KI<br><span class="acc">allein</span>?':'How much may the AI<br>do <span class="acc">alone</span>?';
+p.textContent=de?'Kritikalität begrenzt die Delegation. Der Pull Request erzwingt es.':'Criticality caps AI delegation. The pull request enforces it.';
+u.textContent=de?'prostructive.de/ks-kompass':'github.com/MiLoe255/ks-kompass';
+</script></body></html>
