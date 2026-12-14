@@ -105,7 +105,7 @@ Maintained in about two hours a week. See [CONTRIBUTING.md](CONTRIBUTING.md). No
 
 Herkunft: abgeleitet aus der Funktionalen Sicherheit, kombiniert mit Führung nach Reifegrad, als offener Kern von PROSTRUCTIVE® Adaptive AI-SDLC 2.0. Erklärung der Stufen auf Deutsch: [`docs/leitfaden.md`](docs/leitfaden.md).
 
-Der KS Kompass stuft jedes Feature nach Kritikalität und KI-Delegation ein und legt fest, welche Prüfungen der Plan enthalten muss. Am Ende steht ein einseitiger Bericht für die Leitung. Was er nicht sehen kann: wie Reviews und Freigaben im Team tatsächlich laufen und ob die Leitplanken in CI durchgesetzt sind. Dafür gibt es die Standortbestimmung „KI-gestützte Entwicklung“: [prostructive.de](https://prostructive.de)
+Der KS Kompass stuft jedes Feature nach Kritikalität und KI-Delegation ein und legt fest, welche Prüfungen der Plan enthalten muss. Am Ende steht ein einseitiger Bericht für die Leitung. Was er nicht sehen kann: wie Reviews und Freigaben im Team tatsächlich laufen und ob die Leitplanken in CI durchgesetzt sind. Dafür gibt es die Standortbestimmung „KI-gestützte Entwicklung“: [prostructive.de/ks-kompass](https://prostructive.de/ks-kompass)
 
 ## License
 
