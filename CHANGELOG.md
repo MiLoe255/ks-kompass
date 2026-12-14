@@ -7,6 +7,7 @@
 - Classify and the OpenSpec classification artifact keep the table field names unchanged in German records.
 - CI for this repository: unit tests, docs check, package contents, install into a fresh Spec Kit project, the action on itself.
 - SECURITY.md.
+- Contact link in the report points to https://prostructive.de/ks-kompass.
 
 ## 0.3.0 (unreleased)
 
