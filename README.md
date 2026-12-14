@@ -6,7 +6,9 @@ Uniform gates make teams choose between rubber-stamping and red tape. A docs fix
 
 Available for **GitHub Spec Kit** (extension) and **OpenSpec** (preset with the `ks-gated` schema).
 
-> The compass classifies. It does not check, certify or attest anything. Gates in Spec Kit and OpenSpec are instructions the coding agent follows, not locks. Binding enforcement belongs in CI and merge rules.
+![KS Kompass in 30 seconds: classify, gate, red check after a spec change, green after confirming again](docs/media/ks-kompass-demo.gif)
+
+> The compass classifies. It does not check, certify or attest anything. Gates in Spec Kit and OpenSpec are instructions the coding agent follows, not locks. Binding enforcement belongs in CI and merge rules; the included GitHub Action enforces the record (see [Enforce in CI](#enforce-in-ci)).
 
 ## The matrix
 
