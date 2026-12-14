@@ -30,6 +30,11 @@ context: |
   Full guide: docs/guide.md, docs/leitfaden.md and docs/index.html in the
   ks-kompass repository (local file, no external requests).
 
+  Guardrails: `python3 ks_check.py guardrails` (script from the ks-kompass
+  repository) proposes Claude Code permissions by S, a GitHub ruleset by K
+  and an AGENTS.md block in .ks-kompass/guardrails/. Never apply these
+  files or change settings yourself; a person reviews and takes them over.
+
 rules:
   proposal:
     - Name who and what is affected (users, data, money, access rights) and how reversible the change is. The classification builds on it.

@@ -28,6 +28,10 @@ Each level includes the requirements of the levels below it.
 
 {{matrix}}
 
+## Guardrails
+
+{{guardrails}}
+
 ## Frequent questions
 
 ### Why S2 when we are experienced?

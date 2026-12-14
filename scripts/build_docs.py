@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Build the explanation pages from one source.
 
-Inputs:  core/matrix.yaml, core/matrix.de.yaml, core/guide.en.md, core/guide.de.md
-Outputs: docs/guide.md, docs/leitfaden.md, docs/index.html
+Inputs:  core/matrix.yaml, core/matrix.de.yaml, core/guardrails.yaml, core/guide.en.md, core/guide.de.md
+Outputs: docs/guide.md, docs/leitfaden.md, docs/index.html,
+         the generated GUARDRAILS block in tools/ks_check.py
 
 docs/index.html is a single file: no external requests, no tracking, works offline.
 Usage: python3 scripts/build_docs.py [--check]
@@ -19,7 +20,7 @@ UI = {
            "control": "Control", "title": "KS Kompass guide", "pick": "Pick a level",
            "result": "What this means", "mode": "Working mode", "over": "exceeds the cap for",
            "cap": "Cap", "note": "The compass classifies. It does not check, certify or attest anything.",
-           "local": "Local file, no external requests.",
+           "local": "Local file, no external requests.", "g_effect": "Effect",
            "grid": "Which delegation fits which criticality", "ok": "allowed", "cond": "only with complete guardrails and proven record",
            "no": "above the cap", "gridnote": "Without machine-readable guardrails every row ends at S2. Click a cell to see what it means."},
     "de": {"level": "Stufe", "label": "Name", "definition": "Bedeutung", "examples": "Beispiele",
@@ -27,7 +28,7 @@ UI = {
            "control": "Maßnahme", "title": "KS Kompass Leitfaden", "pick": "Stufe wählen",
            "result": "Was das bedeutet", "mode": "Arbeitsweise", "over": "überschreitet die Obergrenze für",
            "cap": "Obergrenze", "note": "Der Kompass stuft ein. Er prüft, zertifiziert und bescheinigt nichts.",
-           "local": "Lokale Datei, keine externen Abrufe.",
+           "local": "Lokale Datei, keine externen Abrufe.", "g_effect": "Wirkung",
            "grid": "Welche Delegation zu welcher Kritikalität passt", "ok": "erlaubt", "cond": "nur mit vollständigen Leitplanken und Nachweis",
            "no": "über der Obergrenze", "gridnote": "Ohne maschinenlesbare Leitplanken endet jede Zeile bei S2. Ein Klick auf ein Feld zeigt, was es bedeutet."},
 }
@@ -54,6 +55,41 @@ def load():
     return {"en": en, "de": de}
 
 
+def load_guardrails():
+    return yaml.safe_load((CORE / "guardrails.yaml").read_text(encoding="utf-8"))
+
+
+def guardrails_block(m, g):
+    """Data block for tools/ks_check.py, which uses the standard library only."""
+    levels = {}
+    for lang in ("en", "de"):
+        mm = m[lang]
+        levels[lang] = {
+            "criticality": {k: v["label"] for k, v in mm["criticality"].items()},
+            "delegation": {s: {"label": v["label"], "ai_role": v["ai_role"], "human_role": v["human_role"]}
+                           for s, v in mm["delegation"].items()},
+            "review": {k: mm["matrix"]["review"][k] for k in ("K1", "K2", "K3")},
+            "tests": {k: mm["matrix"]["tests"][k] for k in ("K1", "K2", "K3")},
+        }
+    data = {"claude_code": g["claude_code"], "github_ruleset": g["github_ruleset"],
+            "text": g["text"], "levels": levels}
+    body = json.dumps(data, ensure_ascii=False, indent=1, sort_keys=True)
+    assert '"""' not in body
+    return 'GUARDRAILS = json.loads(r"""' + body + '""")\n'
+
+
+BEGIN, END = "# BEGIN GENERATED GUARDRAILS", "# END GENERATED GUARDRAILS"
+
+
+def render_tool(m, g):
+    path = ROOT / "tools" / "ks_check.py"
+    text = path.read_text(encoding="utf-8")
+    head, rest = text.split(BEGIN, 1)
+    first, rest = rest.split("\n", 1)
+    _, tail = rest.split(END, 1)
+    return path, head + BEGIN + first + "\n" + guardrails_block(m, g) + END + tail
+
+
 def table(head, rows):
     out = ["| " + " | ".join(head) + " |", "|" + "---|" * len(head)]
     out += ["| " + " | ".join(r) + " |" for r in rows]
@@ -73,9 +109,30 @@ def blocks(m, lang):
     return {"levels_k": k, "levels_s": s, "matrix": mx}
 
 
-def render_md(lang, m):
+def guardrails_md(m, g, lang):
+    t, u, cc = g["text"][lang], UI[lang], g["claude_code"]
+    s_rows = [[f"**{s}**", m["delegation"][s]["label"], t[s],
+               ", ".join(f"`{r}`" for r in cc[s]["ask"]) or "-",
+               ", ".join(f"`{r}`" for r in cc[s]["allow"]) or "-"] for s in ("S1", "S2", "S3", "S4")]
+    k_rows = [[f"**{k}**", m["criticality"][k]["label"], t[k]] for k in ("K1", "K2", "K3")]
+    return "\n\n".join([
+        t["intro"],
+        f"### {t['s_head']}",
+        table([u["level"], u["label"], u["g_effect"], "ask", "allow"], s_rows),
+        t["always"],
+        f"### {t['k_head']}",
+        table([u["level"], u["label"], u["g_effect"]], k_rows),
+        t["k_always"],
+        t["limits"],
+        t["files"],
+    ])
+
+
+def render_md(lang, m, g):
     text = (CORE / f"guide.{lang}.md").read_text(encoding="utf-8")
-    for name, block in blocks(m, lang).items():
+    parts = blocks(m, lang)
+    parts["guardrails"] = guardrails_md(m, g, lang)
+    for name, block in parts.items():
         text = text.replace("{{" + name + "}}", block)
     left = re.findall(r"\{\{\w+\}\}", text)
     if left:
@@ -262,8 +319,11 @@ def render_html(md, m):
 
 def main():
     m = load()
-    md = {l: render_md(l, m[l]) for l in ("en", "de")}
+    g = load_guardrails()
+    md = {l: render_md(l, m[l], g) for l in ("en", "de")}
+    tool_path, tool_text = render_tool(m, g)
     outputs = {
+        tool_path: tool_text,
         DOCS / "guide.md": md["en"],
         DOCS / "leitfaden.md": md["de"],
         DOCS / "index.html": render_html(md, m),

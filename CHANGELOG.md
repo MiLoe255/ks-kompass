@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.5.0 (unreleased)
+
+- Guardrails: `ks_check.py guardrails` proposes Claude Code permissions by S, a GitHub ruleset for the default branch by K, an `AGENTS.md` block and a workflow for the record check, generated from the strictest confirmed record (highest K, lowest S). It writes new files only, prints a diff for changed ones and applies nothing. Options `--feature`, `--lang`, `--test-command`.
+- Spec Kit: new command `speckit.ks-kompass.guardrails`, offered after `plan`; `explain guardrails`.
+- Record check: KS010 when the generated guardrails no longer match the strictest record (error if the files are looser than required).
+- Guardrail content lives in `core/guardrails.yaml`; `scripts/build_docs.py` generates the data block in `ks_check.py` (which stays standard library only) and the guide section "Guardrails" / "Leitplanken".
+- CI example in the README names the job `ks-kompass`, the status check name the K3 ruleset requires.
+
 ## 0.4.0 (2026-12-14)
 
 - Record check `ks_check.py` (standard library only): validates K, S, the cap per K, guardrails above S2, a named confirmation and the spec hash, with stable finding codes KS001 to KS009, JSON output and exit codes for CI. Shipped in the Spec Kit package as `scripts/ks-check.py`; the gate runs it first and the hash is computed with it instead of `sha256sum`/`shasum`.
