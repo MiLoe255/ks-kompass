@@ -46,6 +46,35 @@ Jede Stufe enthält die Anforderungen der Stufen darunter.
 | Gate-Tiefe | Selbstcheck mit einem Klick | Standard-Checkliste | vollständige Checkliste plus Freigabe durch eine namentlich verantwortliche Person |
 | Sicherheit | Secret-Scan | Secret-Scan, Prüfung von Zugriffsregeln und Authentifizierung | Secret-Scan, Prüfung von Zugriffsregeln und Authentifizierung, dynamische Tests, OWASP-Prüfung, Prüfung der Verschlüsselung |
 
+## Leitplanken
+
+Der Kompass kann aus einer bestätigten Einstufung Vorschläge für Werkzeugeinstellungen machen. Er schreibt sie nach `.ks-kompass/guardrails/` und wendet nichts an. Ein Mensch prüft jede Datei und übernimmt sie. Maßgeblich ist die strengste Einstufung im Projekt: Höchstes K, niedrigstes S.
+
+### Claude-Code-Einstellungen nach S
+
+| Stufe | Name | Wirkung | ask | allow |
+|---|---|---|---|---|
+| **S1** | anweisen | fragt vor jeder Dateiänderung und jedem Shell-Befehl | `Edit`, `Bash` | - |
+| **S2** | coachen | fragt vor jeder Dateiänderung, jedem Commit und jedem Push | `Edit`, `Bash(git add *)`, `Bash(git commit *)`, `Bash(git push *)` | - |
+| **S3** | unterstützen | ändert Dateien und committet selbst, fragt vor jedem Push | `Bash(git push *)` | `Edit(*)`, `Bash(git add *)`, `Bash(git commit *)` |
+| **S4** | delegieren | ändert Dateien, committet und pusht Feature-Zweige selbst | - | `Edit(*)`, `Bash(git add *)`, `Bash(git commit *)`, `Bash(git push *)` |
+
+Auf jeder S-Stufe: Kein Force-Push, kein Push auf main oder master, kein Merge von Pull Requests.
+
+### GitHub-Ruleset nach K
+
+| Stufe | Name | Wirkung |
+|---|---|---|
+| **K1** | gering | Pull Request Pflicht, keine Freigabe nötig |
+| **K2** | standard | eine Freigabe durch eine andere Person nach dem letzten Push, alle Review-Diskussionen erledigt |
+| **K3** | kritisch | wie K2, dazu Review durch Code Owner und die Record-Prüfung `ks-kompass` als Pflicht-Statusprüfung |
+
+Auf jeder K-Stufe: Der Hauptzweig lässt sich weder löschen noch per Force-Push überschreiben.
+
+Shell-Muster in Claude Code wirken nach bestem Bemühen: Ein Befehl lässt sich so schreiben, dass ein Muster ihn verfehlt. Die Regel auf GitHub ist die Grenze, die hält. Ab K2 muss eine zweite Person freigeben; wer allein arbeitet, kann dann nicht allein mergen. Genau das ist gewollt. Die Code-Owner-Regel bei K3 braucht eine Datei `CODEOWNERS`; ohne sie wirkt sie nicht.
+
+Dateien: `claude-settings.json` (in `.claude/settings.json` übernehmen), `github-ruleset.json` (Settings, Rules, Rulesets, New ruleset, Import a ruleset), `agents-block.md` (in `AGENTS.md` einfügen), `github-workflow.yml` (nach `.github/workflows/ks-kompass.yml` kopieren), `source.json` (woraus die Dateien erzeugt wurden).
+
 ## Häufige Fragen
 
 ### Warum S2, obwohl wir erfahren sind?

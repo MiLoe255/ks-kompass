@@ -1,0 +1,108 @@
+# KS Kompass guardrails: tool settings that enforce a confirmed classification.
+# Single source for tools/ks_check.py (generated block) and the guide (guardrails section).
+# The compass only proposes these files. A person reviews and applies them.
+# Claude Code settings follow S (how much the agent may do alone).
+# The GitHub ruleset follows K (how deep the review before merge must be).
+version: 1
+
+claude_code:
+  # Applies at every S. Bash patterns are best effort; the GitHub ruleset is the hard boundary.
+  always_deny:
+    - "Bash(git push --force*)"
+    - "Bash(git push * --force*)"
+    - "Bash(git push -f*)"
+    - "Bash(git push * -f*)"
+    - "Bash(git push * main)"
+    - "Bash(git push * main *)"
+    - "Bash(git push *:main)"
+    - "Bash(git push *:main *)"
+    - "Bash(git push * master)"
+    - "Bash(git push * master *)"
+    - "Bash(git push *:master)"
+    - "Bash(git push *:master *)"
+    - "Bash(gh pr merge *)"
+  S1:
+    allow: []
+    ask: ["Edit", "Bash"]
+  S2:
+    allow: []
+    ask: ["Edit", "Bash(git add *)", "Bash(git commit *)", "Bash(git push *)"]
+  S3:
+    allow: ["Edit(*)", "Bash(git add *)", "Bash(git commit *)"]
+    ask: ["Bash(git push *)"]
+  S4:
+    allow: ["Edit(*)", "Bash(git add *)", "Bash(git commit *)", "Bash(git push *)"]
+    ask: []
+  # --test-command adds an allow rule for the test command from this level up.
+  tests_allowed_from: S3
+
+github_ruleset:
+  # Default branch. Deletion and force-push are blocked at every K.
+  K1:
+    required_approving_review_count: 0
+    require_last_push_approval: false
+    require_code_owner_review: false
+    required_review_thread_resolution: false
+    status_check: false
+  K2:
+    required_approving_review_count: 1
+    require_last_push_approval: true
+    require_code_owner_review: false
+    required_review_thread_resolution: true
+    status_check: false
+  K3:
+    required_approving_review_count: 1
+    require_last_push_approval: true
+    require_code_owner_review: true
+    required_review_thread_resolution: true
+    status_check: true
+  # Job name of the generated workflow; GitHub uses it as the status check name.
+  status_check_context: "ks-kompass"
+
+text:
+  en:
+    title: "Guardrails"
+    intro: "The compass can turn a confirmed classification into proposed tool settings. It writes them to `.ks-kompass/guardrails/` and applies nothing. A person reviews each file and takes it over. The strictest record in the project decides: highest K, lowest S."
+    s_head: "Claude Code settings by S"
+    k_head: "GitHub ruleset by K"
+    S1: "asks before every file change and every shell command"
+    S2: "asks before every file change, commit and push"
+    S3: "changes files and commits alone, asks before every push"
+    S4: "changes files, commits and pushes feature branches alone"
+    always: "At every S: no force-push, no push to main or master, no merging pull requests."
+    K1: "pull request required, no approval required"
+    K2: "one approval by another person after the last push, all review threads resolved"
+    K3: "as K2, plus code owner review and the `ks-kompass` record check as required status check"
+    k_always: "At every K: the default branch cannot be deleted or force-pushed."
+    limits: "Shell patterns in Claude Code are best effort: a command can be written in ways a pattern does not catch. The ruleset on GitHub is the boundary that holds. At K2 and K3 a second person must approve; a team of one cannot merge alone, which is the point. The code owner rule at K3 needs a `CODEOWNERS` file; without one it has no effect."
+    files: "Files: `claude-settings.json` (merge into `.claude/settings.json`), `github-ruleset.json` (Settings, Rules, Rulesets, New ruleset, Import a ruleset), `agents-block.md` (paste into `AGENTS.md`), `github-workflow.yml` (copy to `.github/workflows/ks-kompass.yml`), `source.json` (what the files were generated from)."
+    agents_title: "AI delegation (KS Kompass)"
+    agents_levels: "Criticality {k} ({k_label}), AI delegation {s} ({s_label}). Source: {source}."
+    agents_ai: "What the AI does at {s}: {ai_role}"
+    agents_human: "What the person does: {human_role}"
+    agents_review: "Before a change counts as done at {k}: {review}. Tests: {tests}."
+    agents_git: "Never push to the default branch, never force-push, never merge a pull request. Open a pull request; a person merges it."
+    agents_raise: "Lowering S is always allowed. Raising S needs a person's confirmation in the classification record."
+  de:
+    title: "Leitplanken"
+    intro: "Der Kompass kann aus einer bestätigten Einstufung Vorschläge für Werkzeugeinstellungen machen. Er schreibt sie nach `.ks-kompass/guardrails/` und wendet nichts an. Ein Mensch prüft jede Datei und übernimmt sie. Maßgeblich ist die strengste Einstufung im Projekt: Höchstes K, niedrigstes S."
+    s_head: "Claude-Code-Einstellungen nach S"
+    k_head: "GitHub-Ruleset nach K"
+    S1: "fragt vor jeder Dateiänderung und jedem Shell-Befehl"
+    S2: "fragt vor jeder Dateiänderung, jedem Commit und jedem Push"
+    S3: "ändert Dateien und committet selbst, fragt vor jedem Push"
+    S4: "ändert Dateien, committet und pusht Feature-Zweige selbst"
+    always: "Auf jeder S-Stufe: Kein Force-Push, kein Push auf main oder master, kein Merge von Pull Requests."
+    K1: "Pull Request Pflicht, keine Freigabe nötig"
+    K2: "eine Freigabe durch eine andere Person nach dem letzten Push, alle Review-Diskussionen erledigt"
+    K3: "wie K2, dazu Review durch Code Owner und die Record-Prüfung `ks-kompass` als Pflicht-Statusprüfung"
+    k_always: "Auf jeder K-Stufe: Der Hauptzweig lässt sich weder löschen noch per Force-Push überschreiben."
+    limits: "Shell-Muster in Claude Code wirken nach bestem Bemühen: Ein Befehl lässt sich so schreiben, dass ein Muster ihn verfehlt. Die Regel auf GitHub ist die Grenze, die hält. Ab K2 muss eine zweite Person freigeben; wer allein arbeitet, kann dann nicht allein mergen. Genau das ist gewollt. Die Code-Owner-Regel bei K3 braucht eine Datei `CODEOWNERS`; ohne sie wirkt sie nicht."
+    files: "Dateien: `claude-settings.json` (in `.claude/settings.json` übernehmen), `github-ruleset.json` (Settings, Rules, Rulesets, New ruleset, Import a ruleset), `agents-block.md` (in `AGENTS.md` einfügen), `github-workflow.yml` (nach `.github/workflows/ks-kompass.yml` kopieren), `source.json` (woraus die Dateien erzeugt wurden)."
+    agents_title: "KI-Delegation (KS Kompass)"
+    agents_levels: "Kritikalität {k} ({k_label}), KI-Delegation {s} ({s_label}). Quelle: {source}."
+    agents_ai: "Was die KI bei {s} tut: {ai_role}"
+    agents_human: "Was der Mensch tut: {human_role}"
+    agents_review: "Bevor eine Änderung bei {k} als fertig gilt: {review}. Tests: {tests}."
+    agents_git: "Nie auf den Hauptzweig pushen, nie Force-Push, nie einen Pull Request mergen. Pull Request öffnen; ein Mensch merged."
+    agents_raise: "Herabstufen von S ist immer erlaubt. Heraufstufen braucht die Bestätigung eines Menschen in der Einstufung."

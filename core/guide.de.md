@@ -28,6 +28,10 @@ Jede Stufe enthält die Anforderungen der Stufen darunter.
 
 {{matrix}}
 
+## Leitplanken
+
+{{guardrails}}
+
 ## Häufige Fragen
 
 ### Warum S2, obwohl wir erfahren sind?

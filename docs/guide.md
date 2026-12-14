@@ -46,6 +46,35 @@ Each level includes the requirements of the levels below it.
 | Gate depth | one-click self-check | standard checklist | full checklist plus sign-off by a named responsible person |
 | Security | secret scan | secret scan, access-rule and authentication checks | secret scan, access-rule and authentication checks, dynamic testing, OWASP check, encryption check |
 
+## Guardrails
+
+The compass can turn a confirmed classification into proposed tool settings. It writes them to `.ks-kompass/guardrails/` and applies nothing. A person reviews each file and takes it over. The strictest record in the project decides: highest K, lowest S.
+
+### Claude Code settings by S
+
+| Level | Label | Effect | ask | allow |
+|---|---|---|---|---|
+| **S1** | direct | asks before every file change and every shell command | `Edit`, `Bash` | - |
+| **S2** | coach | asks before every file change, commit and push | `Edit`, `Bash(git add *)`, `Bash(git commit *)`, `Bash(git push *)` | - |
+| **S3** | support | changes files and commits alone, asks before every push | `Bash(git push *)` | `Edit(*)`, `Bash(git add *)`, `Bash(git commit *)` |
+| **S4** | delegate | changes files, commits and pushes feature branches alone | - | `Edit(*)`, `Bash(git add *)`, `Bash(git commit *)`, `Bash(git push *)` |
+
+At every S: no force-push, no push to main or master, no merging pull requests.
+
+### GitHub ruleset by K
+
+| Level | Label | Effect |
+|---|---|---|
+| **K1** | low | pull request required, no approval required |
+| **K2** | standard | one approval by another person after the last push, all review threads resolved |
+| **K3** | critical | as K2, plus code owner review and the `ks-kompass` record check as required status check |
+
+At every K: the default branch cannot be deleted or force-pushed.
+
+Shell patterns in Claude Code are best effort: a command can be written in ways a pattern does not catch. The ruleset on GitHub is the boundary that holds. At K2 and K3 a second person must approve; a team of one cannot merge alone, which is the point. The code owner rule at K3 needs a `CODEOWNERS` file; without one it has no effect.
+
+Files: `claude-settings.json` (merge into `.claude/settings.json`), `github-ruleset.json` (Settings, Rules, Rulesets, New ruleset, Import a ruleset), `agents-block.md` (paste into `AGENTS.md`), `github-workflow.yml` (copy to `.github/workflows/ks-kompass.yml`), `source.json` (what the files were generated from).
+
 ## Frequent questions
 
 ### Why S2 when we are experienced?

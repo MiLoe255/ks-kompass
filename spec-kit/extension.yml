@@ -2,7 +2,7 @@ schema_version: "1.0"
 extension:
   id: "ks-kompass"
   name: "KS Kompass"
-  version: "0.4.0"
+  version: "0.5.0"
   description: "Classifies each feature by criticality (K1-K3) and AI delegation (S1-S4) and scales review, tests and sign-off to match."
   author: "Michael Löbbecke, PROSTRUCTIVE"
   repository: "https://github.com/MiLoe255/ks-kompass"
@@ -27,6 +27,9 @@ provides:
     - name: "speckit.ks-kompass.explain"
       file: "commands/explain.md"
       description: "Explain the KS levels: what K and S mean and what a level requires."
+    - name: "speckit.ks-kompass.guardrails"
+      file: "commands/guardrails.md"
+      description: "Propose Claude Code settings, a GitHub ruleset and an AGENTS.md block that enforce the confirmed levels. Applies nothing."
   templates:
     - name: "ks-kompass-classification"
       file: "templates/classification.md"
@@ -40,7 +43,7 @@ provides:
   scripts:
     - name: "ks-check"
       file: "scripts/ks-check.py"
-      description: "Deterministic record check: K, S, cap, confirmation and spec hash. Also usable in CI."
+      description: "Deterministic record check: K, S, cap, confirmation and spec hash; proposes guardrail files. Also usable in CI."
       executable: true
   config:
     - name: "ks-kompass-config.yml"
@@ -52,6 +55,11 @@ hooks:
     command: "speckit.ks-kompass.classify"
     optional: false
     description: "Classify criticality and AI delegation before planning."
+  after_plan:
+    command: "speckit.ks-kompass.guardrails"
+    optional: true
+    prompt: "Propose tool settings (Claude Code, GitHub ruleset, AGENTS.md) that enforce the confirmed K and S?"
+    description: "Turn the confirmed classification into proposed guardrail files. Applies nothing."
   before_implement:
     command: "speckit.ks-kompass.gate"
     optional: false

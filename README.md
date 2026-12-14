@@ -45,6 +45,7 @@ specify extension add ks-kompass --from https://github.com/MiLoe255/ks-kompass/r
 | Hook | Command | Mandatory | What it does |
 |---|---|---|---|
 | `before_plan` | `speckit.ks-kompass.classify` | yes | proposes K and S, asks you to confirm, writes `specs/<feature>/ks-kompass.md` |
+| `after_plan` | `speckit.ks-kompass.guardrails` | offered | proposes tool settings that enforce the confirmed K and S (see Guardrails); applies nothing |
 | `before_implement` | `speckit.ks-kompass.gate` | yes | checks plan and tasks against the required controls, proposes missing tasks, sets the working mode for the agent |
 | `after_implement` | `speckit.ks-kompass.report` | offered | writes `ks-kompass-report.md`, one page for leadership |
 | none | `speckit.ks-kompass.explain` | on request | explains K, S and the matrix in the chat; changes no files |
@@ -65,6 +66,28 @@ Note: OpenSpec marks an artifact done as soon as its file exists. If `tasks.md` 
 
 OpenSpec 1.x: copy `schemas/ks-gated/` into `openspec/schemas/` and set `schema: ks-gated` in `openspec/config.yaml`.
 
+## Guardrails
+
+From 0.5.0 the compass turns the confirmed classification into proposed tool settings. It writes them to `.ks-kompass/guardrails/`, never overwrites an existing file (it prints a diff instead) and applies nothing. The strictest record in the repository decides: highest K, lowest S.
+
+```bash
+# Spec Kit: offered after plan, or run speckit.ks-kompass.guardrails
+python3 .specify/extensions/ks-kompass/scripts/ks-check.py guardrails --lang en --test-command "npm test"
+# OpenSpec or any repository: the script needs only Python 3.8
+curl -sLO https://raw.githubusercontent.com/MiLoe255/ks-kompass/v0.5.0/tools/ks_check.py
+python3 ks_check.py guardrails --root .
+```
+
+| File | Follows | What a person does with it |
+|---|---|---|
+| `claude-settings.json` | S | merge `permissions` into `.claude/settings.json`: S1 asks before every edit and shell command, S2 before every edit, commit and push, S3 before every push, S4 pushes feature branches alone. At every S: no force-push, no push to main or master, no `gh pr merge` |
+| `github-ruleset.json` | K | import under Settings, Rules, Rulesets, New ruleset, Import a ruleset: K1 pull request required, K2 one approval by another person after the last push, K3 also code owners and the `ks-kompass` status check. Deletion and force-push of the default branch are blocked at every K |
+| `github-workflow.yml` | K3 | copy to `.github/workflows/ks-kompass.yml` before importing a K3 ruleset; its job name is the required status check |
+| `agents-block.md` | K and S | paste into `AGENTS.md` for Copilot, Codex and other agents that read it |
+| `source.json` | | which records and levels the files were generated from; the record check reports KS010 when they no longer match |
+
+Shell patterns in Claude Code are best effort: a command can be written in ways a pattern does not catch. The GitHub ruleset is the boundary that holds. From K2 a second person must approve, so a team of one cannot merge alone; that is the point. The code owner rule needs a `CODEOWNERS` file.
+
 ## Enforce in CI
 
 The hooks and lifecycle actions instruct the coding agent; they do not lock anything. To make the record binding, run the record check as a required status check. It needs only Python 3.8 and reads `specs/*/ks-kompass.md` and `openspec/changes/*/classification.md`.
@@ -74,11 +97,12 @@ The hooks and lifecycle actions instruct the coding agent; they do not lock anyt
 name: KS Kompass
 on: pull_request
 jobs:
-  ks:
+  ks-kompass:
+    name: ks-kompass
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: MiLoe255/ks-kompass@v0.4.0
+      - uses: MiLoe255/ks-kompass@v0.5.0
 ```
 
 It fails when K or S is missing, S exceeds the cap for K, S is above S2 without guardrails, no person is named under `Confirmed-by`, or `spec.md`/`proposal.md` changed after confirmation. Set `with: strict: "true"` to fail on warnings too. Locally: `python3 .specify/extensions/ks-kompass/scripts/ks-check.py` (Spec Kit) or `python3 tools/ks_check.py --root <repo>` from a checkout of this repository. It checks the record, not the code.
@@ -92,6 +116,7 @@ It fails when K or S is missing, S exceeds the cap for K, S is above S2 without 
 | KS006 | warning (malformed: error) | no confirmation hash |
 | KS007 | error | spec changed after confirmation |
 | KS008, KS009 | warning | template fields left open, spec file not found |
+| KS010 | error (stricter files: warning) | generated guardrails no longer match the strictest record |
 
 ## Origin
 

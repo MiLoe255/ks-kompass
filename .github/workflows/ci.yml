@@ -26,7 +26,7 @@ jobs:
         run: bash scripts/package_speckit.sh
       - name: Package contains what the manifest declares
         run: |
-          for f in extension.yml commands/classify.md commands/gate.md commands/report.md commands/explain.md \
+          for f in extension.yml commands/classify.md commands/gate.md commands/report.md commands/explain.md commands/guardrails.md \
                    templates/classification.md scripts/ks-check.py matrix.yaml docs/index.html; do
             unzip -l dist/ks-kompass.zip | grep -q " $f$" || { echo "missing in package: $f"; exit 1; }
           done
@@ -38,5 +38,6 @@ jobs:
           specify init --here --integration claude --force --non-interactive --ignore-agent-tools
           specify extension add --dev /tmp/pkg
           test -f .specify/extensions/ks-kompass/scripts/ks-check.py
+          test -f .specify/extensions/ks-kompass/commands/guardrails.md
       - name: The action runs on its own repository
         uses: ./
